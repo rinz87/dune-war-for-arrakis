@@ -334,14 +334,16 @@ export function translateUiText(text: string, language: UiLanguage): string {
 
 export function getUiLanguage(): UiLanguage {
   try {
-    // Recovery override: opening the app with ?lang=en restores the English UI
-    // even if a previously saved Russian selection prevents the app from starting.
+    // The saved user choice must win over an old recovery query such as ?lang=en.
+    const saved = localStorage.getItem(UI_LANGUAGE_KEY);
+    if (saved === 'en' || saved === 'ru') return saved;
+
     const forced = new URLSearchParams(window.location.search).get('lang');
     if (forced === 'en' || forced === 'ru') {
       localStorage.setItem(UI_LANGUAGE_KEY, forced);
       return forced;
     }
-    return localStorage.getItem(UI_LANGUAGE_KEY) === 'ru' ? 'ru' : 'en';
+    return 'en';
   } catch {
     return 'en';
   }
@@ -355,10 +357,9 @@ export function setUiLanguage(language: UiLanguage): void {
   }
   document.documentElement.lang = language;
 
-  // Replace any recovery override (for example ?lang=en) with the user's
-  // new choice so it cannot force the previous language after reload.
+  // Remove stale query overrides so they cannot fight the saved preference.
   const url = new URL(window.location.href);
-  url.searchParams.set('lang', language);
+  url.searchParams.delete('lang');
   window.location.assign(url.toString());
 }
 
