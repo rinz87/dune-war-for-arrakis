@@ -59,6 +59,7 @@ import { useAtreidesTurn } from './AtreidesTurn';
 import { MoveSplit } from './MoveSplit';
 import { exportState, importState, listSaves, saveNamedGame, loadNamedGame, deleteNamedGame } from '../ui/persistence';
 import { setSoundEnabled, soundEnabled } from '../ui/sound';
+import { getUiLanguage, setUiLanguage } from './i18n';
 
 // Order mirrors the physical Harkonnen player board (…deployment before mentat).
 const DIE: { face: ActionResult; icon: IconName; label: string }[] = [
@@ -1006,6 +1007,13 @@ export function App2() {
               <>
                 <h2><Icon name="settings" size={18} /> More</h2>
                 <div className="more-rows">
+                  <label className="more-brain">
+                    <span className="more-brain-lbl">Language</span>
+                    <select className="ts-select" value={getUiLanguage()} onChange={(e) => setUiLanguage(e.target.value as "en" | "ru")}>
+                      <option value="en">English</option>
+                      <option value="ru">Русский</option>
+                    </select>
+                  </label>
                   <button onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}>
                     <Icon name={theme === 'dark' ? 'sun' : 'moon'} size={16} /> {theme === 'dark' ? 'Day theme' : 'Night on Arrakis'}
                   </button>
