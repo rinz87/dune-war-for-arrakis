@@ -354,7 +354,12 @@ export function setUiLanguage(language: UiLanguage): void {
     // Storage may be unavailable in private browsing.
   }
   document.documentElement.lang = language;
-  window.location.reload();
+
+  // Replace any recovery override (for example ?lang=en) with the user's
+  // new choice so it cannot force the previous language after reload.
+  const url = new URL(window.location.href);
+  url.searchParams.set('lang', language);
+  window.location.assign(url.toString());
 }
 
 const originalNodes = new WeakMap<Node, string>();
