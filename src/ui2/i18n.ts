@@ -338,7 +338,6 @@ const RU: Record<string, string> = {
   " on 0 of the prescience track.": " на отметке 0 шкалы предвидения.",
   "In each of the 8 marked sietches place": "В каждом из 8 отмеченных сиетчей разместите",
   ":": ":",
-  "Sietch rank tokens stay facedown — the app shows a rank as “?” until it's revealed.": "Жетоны ранга сиетча остаются рубашкой вверх — приложение показывает ранг как «?» до его раскрытия.",
   "The Harkonnen starting units are entered. ✓": "Начальные отряды Харконненов внесены. ✓",
   "Place 1 of each type of Harkonnen": "Разместите по одному жетону каждого типа начального размещения Харконненов",
   " facedown in each of the": " рубашкой вверх в каждом из",
