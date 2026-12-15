@@ -434,16 +434,17 @@ export function translateUiText(text: string, language: UiLanguage): string {
 export function getUiLanguage(): UiLanguage {
   if (activeLanguage) return activeLanguage;
   try {
-    const saved = localStorage.getItem(UI_LANGUAGE_KEY);
-    if (saved === 'en' || saved === 'ru') {
-      activeLanguage = saved;
-      return saved;
-    }
+    // An explicit URL choice must override a stale saved preference.
     const forced = new URLSearchParams(window.location.search).get('lang');
     if (forced === 'en' || forced === 'ru') {
       activeLanguage = forced;
       try { localStorage.setItem(UI_LANGUAGE_KEY, forced); } catch { /* Storage unavailable. */ }
       return forced;
+    }
+    const saved = localStorage.getItem(UI_LANGUAGE_KEY);
+    if (saved === 'en' || saved === 'ru') {
+      activeLanguage = saved;
+      return saved;
     }
   } catch {
     // Continue with the in-memory default.
@@ -453,12 +454,12 @@ export function getUiLanguage(): UiLanguage {
 }
 
 export function setUiLanguage(language: UiLanguage): void {
-  // Switch immediately without a page reload; this also works when storage is blocked.
-  activeLanguage = language;
   try { localStorage.setItem(UI_LANGUAGE_KEY, language); } catch { /* Storage unavailable. */ }
   document.documentElement.lang = language;
-  const root = document.getElementById('root');
-  if (root) applyUiTranslations(root, language);
+  // Reload so React-controlled controls and all setup text use the selected language.
+  const url = new URL(window.location.href);
+  url.searchParams.set('lang', language);
+  window.location.assign(url.toString());
 }
 
 const originalNodes = new WeakMap<Node, string>();
