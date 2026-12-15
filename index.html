@@ -26,20 +26,28 @@
     <script>
       (() => {
         const showError = (message) => {
-          const root = document.getElementById('root');
-          if (!root || root.childElementCount > 0) return;
-          root.innerHTML = '<main style="font:16px system-ui;padding:24px;color:#2b2117;background:#f7edda;min-height:100vh"><h2>Не удалось запустить приложение</h2><p>Сообщение браузера:</p><pre style="white-space:pre-wrap;background:#fff;padding:12px;border-radius:8px"></pre><p>Отправьте этот экран разработчику.</p></main>';
-          root.querySelector('pre').textContent = String(message);
+          let panel = document.getElementById('boot-diagnostic');
+          if (!panel) {
+            panel = document.createElement('main');
+            panel.id = 'boot-diagnostic';
+            panel.style.cssText = 'position:fixed;z-index:2147483647;inset:0;overflow:auto;padding:24px;background:#f7edda;color:#2b2117;font:16px system-ui;white-space:pre-wrap';
+            document.body.appendChild(panel);
+          }
+          panel.innerHTML = '<h2>Не удалось запустить приложение</h2><p>Диагностика запуска:</p><pre id="boot-detail"></pre><p>Скопируйте или сфотографируйте это сообщение.</p>';
+          panel.querySelector('#boot-detail').textContent = String(message);
         };
         window.addEventListener('error', (event) => {
           if (event.target && event.target !== window) showError('Не загрузился файл: ' + (event.target.src || event.target.href || 'ресурс'));
-          else showError(event.message || 'Ошибка JavaScript');
+          else showError((event.message || 'Ошибка JavaScript') + '\n' + (event.filename || '') + ':' + (event.lineno || ''));
         }, true);
         window.addEventListener('unhandledrejection', (event) => showError(event.reason?.stack || event.reason || 'Ошибка Promise'));
         window.setTimeout(() => {
           const root = document.getElementById('root');
-          if (root && !root.childElementCount) showError('Приложение не отрисовало интерфейс за 8 секунд. Проверьте подключение и перезагрузите страницу.');
-        }, 8000);
+          const visibleText = root?.innerText?.trim() || '';
+          if (!visibleText) {
+            showError('Интерфейс не появился за 10 секунд.\nURL: ' + location.href + '\nПуть страницы: ' + location.pathname + '\nПроверьте, что JavaScript-файл assets/index-*.js загрузился.');
+          }
+        }, 10000);
       })();
     </script>
   </head>
