@@ -9,6 +9,25 @@
     <link rel="apple-touch-icon" href="./apple-touch-icon.png" sizes="180x180" />
     <meta name="theme-color" content="#8b1f30" />
     <title>Dune: War for Arrakis — Solo Companion</title>
+    <script>
+      (() => {
+        const showError = (message) => {
+          const root = document.getElementById('root');
+          if (!root || root.childElementCount > 0) return;
+          root.innerHTML = '<main style="font:16px system-ui;padding:24px;color:#2b2117;background:#f7edda;min-height:100vh"><h2>Не удалось запустить приложение</h2><p>Сообщение браузера:</p><pre style="white-space:pre-wrap;background:#fff;padding:12px;border-radius:8px"></pre><p>Отправьте этот экран разработчику.</p></main>';
+          root.querySelector('pre').textContent = String(message);
+        };
+        window.addEventListener('error', (event) => {
+          if (event.target && event.target !== window) showError('Не загрузился файл: ' + (event.target.src || event.target.href || 'ресурс'));
+          else showError(event.message || 'Ошибка JavaScript');
+        }, true);
+        window.addEventListener('unhandledrejection', (event) => showError(event.reason?.stack || event.reason || 'Ошибка Promise'));
+        window.setTimeout(() => {
+          const root = document.getElementById('root');
+          if (root && !root.childElementCount) showError('Приложение не отрисовало интерфейс за 8 секунд. Проверьте подключение и перезагрузите страницу.');
+        }, 8000);
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>
