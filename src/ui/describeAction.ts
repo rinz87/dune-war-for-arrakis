@@ -64,37 +64,44 @@ export function actionHeadline(a: HarkonnenAction): string {
 
 /** Full instruction text for the player to execute on the physical board. */
 export function describeAction(a: HarkonnenAction): string {
+  const ru = getUiLanguage() === "ru";
   switch (a.kind) {
     case "attack_sietch":
-      return `Attack the sietch at ${areaLabel(a.sietch)} with the Harkonnen legion in ${areaLabel(
-        a.attacker,
-      )}${a.useOrnithopter ? ", using an ornithopter (troop-transport)" : ""}.`;
+      return ru
+        ? `Атакуйте сиетч в области «${areaLabel(a.sietch)}» легионом Харконненов из области «${areaLabel(a.attacker)}»${a.useOrnithopter ? ", используя орнитоптер для перевозки войск" : ""}.`
+        : `Attack the sietch at ${areaLabel(a.sietch)} with the Harkonnen legion in ${areaLabel(a.attacker)}${a.useOrnithopter ? ", using an ornithopter (troop-transport)" : ""}.`;
     case "attack_legion":
-      return `Attack the Atreides legion in ${areaLabel(a.defender)} with the Harkonnen legion in ${areaLabel(
-        a.attacker,
-      )}.`;
+      return ru
+        ? `Атакуйте легион Атрейдесов в области «${areaLabel(a.defender)}» легионом Харконненов из области «${areaLabel(a.attacker)}».`
+        : `Attack the Atreides legion in ${areaLabel(a.defender)} with the Harkonnen legion in ${areaLabel(a.attacker)}.`;
     case "move":
-      return `Move the Harkonnen legion from ${areaLabel(a.path[0])} to ${areaLabel(
-        a.path[a.path.length - 1],
-      )}.${pathCrossesImpassable(a.path) ? ` (${IMPASSABLE_NOTE})` : ""}`;
+      return ru
+        ? `Переместите легион Харконненов из области «${areaLabel(a.path[0])}» в область «${areaLabel(a.path[a.path.length - 1])}».${pathCrossesImpassable(a.path) ? " Харконнены могут пересекать непроходимые границы." : ""}`
+        : `Move the Harkonnen legion from ${areaLabel(a.path[0])} to ${areaLabel(a.path[a.path.length - 1])}.${pathCrossesImpassable(a.path) ? ` (${IMPASSABLE_NOTE})` : ""}`;
     case "deploy": {
       const lines = a.placements.map((p) => {
         const where = areaLabel(p.settlement);
         const units = unitsPhrase(p.units);
-        const leader = p.leader ? ` and ${p.leader}` : "";
-        return `${units}${leader} in ${where}`;
+        const leader = p.leader ? (ru ? ` и лидер ${p.leader}` : ` and ${p.leader}`) : "";
+        return ru ? `${units}${leader} в области «${where}»` : `${units}${leader} in ${where}`;
       });
-      return getUiLanguage() === "ru" ? `Разместите войска: ${lines.join("; ")}.` : `Deploy ${lines.join("; ")}.`;
+      return ru ? `Разместите войска: ${lines.join("; ")}.` : `Deploy ${lines.join("; ")}.`;
     }
     case "mentat":
-      return getUiLanguage() === "ru" ? "Ментат: возьмите 2 карты планирования из разных колод по очереди и немедленно разыграйте их. Выбирайте каждую карту ниже по мере добора." : "Mentat: draw 2 planning cards and play them immediately, alternating decks. Pick each card below as you draw it.";
+      return ru
+        ? "Ментат: возьмите 2 карты планирования из разных колод по очереди и немедленно разыграйте их. Выбирайте каждую карту ниже по мере добора."
+        : "Mentat: draw 2 planning cards and play them immediately, alternating decks. Pick each card below as you draw it.";
     case "house_replace":
-      return `House: replace ${a.count} regular unit${a.count === 1 ? "" : "s"} with elite${
-        a.count === 1 ? "" : "s"
-      } in the legion at ${areaLabel(a.legion)}.`;
+      return ru
+        ? `Дом: замените ${a.count} ${a.count === 1 ? "обычный отряд" : "обычных отряда"} ${a.count === 1 ? "элитным" : "элитными"} в легионе в области «${areaLabel(a.legion)}».`
+        : `House: replace ${a.count} regular unit${a.count === 1 ? "" : "s"} with elite${a.count === 1 ? "" : "s"} in the legion at ${areaLabel(a.legion)}.`;
     case "house_place_vehicles":
-      return getUiLanguage() === "ru" ? "Дом: разместите 2 единицы техники (1 сборщик пряности и 1 орнитоптер) по правилам размещения техники." : "House: place 2 vehicles (1 harvester + 1 ornithopter), following the vehicle-placement rules.";
+      return ru
+        ? "Дом: разместите 2 единицы техники (1 сборщик пряности и 1 орнитоптер) по правилам размещения техники."
+        : "House: place 2 vehicles (1 harvester + 1 ornithopter), following the vehicle-placement rules.";
     case "none":
-      return getUiLanguage() === "ru" ? `Харконнены не могут выполнить действие (${a.reason}).` : `No Harkonnen action is possible (${a.reason}).`;
+      return ru
+        ? `Харконнены не могут выполнить действие (${a.reason}).`
+        : `No Harkonnen action is possible (${a.reason}).`;
   }
 }
