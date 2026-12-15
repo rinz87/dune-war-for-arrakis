@@ -4,10 +4,12 @@
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { RULES, type RuleId } from '../engine/ruleRefs';
+import { getUiLanguage } from './i18n';
+import { RULES_RU } from './rulesRu';
 
 export function RuleInfo({ id, label }: { id: RuleId; label?: string }) {
   const [open, setOpen] = useState(false);
-  const rule = RULES[id];
+  const rule = getUiLanguage() === 'ru' ? (RULES_RU[id] ?? RULES[id]) : RULES[id];
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
