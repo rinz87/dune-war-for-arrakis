@@ -428,7 +428,21 @@ const RU: Record<string, string> = {
 
 export function translateUiText(text: string, language: UiLanguage): string {
   if (language === 'en') return text;
-  return RU[text] ?? text;
+
+  // JSX often splits a sentence around <b>/<strong> tags, leaving spaces
+  // at the beginning or end of individual text nodes. Translate the trimmed
+  // text and preserve the original spacing.
+  const leading = text.match(/^\s*/)?.[0] ?? '';
+  const trailing = text.match(/\s*$/)?.[0] ?? '';
+  const core = text.slice(leading.length, text.length - trailing.length || undefined);
+  const exact = RU[text] ?? RU[core];
+  if (exact != null) return leading + exact + trailing;
+
+  // The setup step label contains a changing step number.
+  const step = core.match(/^New game · step (\d+) of (\d+)$/i);
+  if (step) return leading + `Новая партия · шаг ${step[1]} из ${step[2]}` + trailing;
+
+  return text;
 }
 
 export function getUiLanguage(): UiLanguage {
