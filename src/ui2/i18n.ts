@@ -423,17 +423,6 @@ const RU: Record<string, string> = {
   "— counts only in deep desert.": "— учитывается только в глубокой пустыне.",
   "At most 4 signs become worms; discard the rest.": "Не более 4 следов превращаются в червей; остальные сбросьте.",
 };
-  "Terrain": "Местность",
-  "Sectors": "Секторы",
-  "NEW GAME · STEP 3 OF 6": "НОВАЯ ПАРТИЯ · ШАГ 3 ИЗ 6",
-  "Harkonnen Settlements": "Поселения Харконненов",
-  "Place 1 of each type of Harkonnen Starting Deployment token facedown in each of the 6 settlements. Then flip them and replace them with the figures they show, and enter those figures here (Bashar = generic leader).": "Разместите по одному жетону начального размещения Харконненов каждого типа рубашкой вверх в каждом из 6 поселений. Затем переверните жетоны, замените их указанными на них фигурками и внесите эти фигурки сюда (Башар — обычный лидер).",
-  "Enter 6 more settlements to continue.": "Добавьте ещё 6 поселений, чтобы продолжить.",
-  "dice not used yet": "кубики ещё не использованы",
-  "in the pool · ready": "в резерве · готовы",
-  "Open Harkonnen sheet": "Открыть планшет Харконненов",
-  "Settings · v": "Настройки · v",
-};
 
 export function translateUiText(text: string, language: UiLanguage): string {
   if (language === 'en') return text;
