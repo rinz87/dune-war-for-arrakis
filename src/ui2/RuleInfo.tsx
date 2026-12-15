@@ -21,7 +21,7 @@ export function RuleInfo({ id, label }: { id: RuleId; label?: string }) {
       <button
         type="button"
         className="rule-info"
-        aria-label={`Rule: ${rule.title}`}
+        aria-label={getUiLanguage() === "ru" ? `Правило: ${rule.title}` : `Rule: ${rule.title}`}
         title={rule.title}
         onClick={(e) => {
           e.stopPropagation();
@@ -36,7 +36,7 @@ export function RuleInfo({ id, label }: { id: RuleId; label?: string }) {
             <div className="rule-card" role="dialog" aria-label={rule.title} onClick={(e) => e.stopPropagation()}>
               <header>
                 <strong>{rule.title}</strong>
-                <button type="button" className="ap-close" aria-label="Close rule" onClick={() => setOpen(false)}>✕</button>
+                <button type="button" className="ap-close" aria-label={getUiLanguage() === "ru" ? "Закрыть правило" : "Close rule"} onClick={() => setOpen(false)}>✕</button>
               </header>
               <p>{rule.body}</p>
               <p className="rule-source">📖 {rule.source}</p>
