@@ -112,3 +112,27 @@ export function setUiLanguage(language: UiLanguage): void {
   document.documentElement.lang = language;
   window.location.reload();
 }
+
+const translatedNodes = new WeakMap<Node, string>();
+
+export function applyUiTranslations(root: ParentNode, language: UiLanguage): void {
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  let node: Node | null;
+  while ((node = walker.nextNode())) {
+    const current = node.nodeValue;
+    if (current == null) continue;
+    if (translatedNodes.get(node) === current) continue;
+    const trimmed = current.trim();
+    const translated = translateUiText(trimmed, language);
+    const next = translated === trimmed ? current : current.replace(trimmed, translated);
+    if (next !== current) { node.nodeValue = next; translatedNodes.set(node, next); }
+  }
+}
+
+export function observeUiTranslations(root: HTMLElement): () => void {
+  const update = () => applyUiTranslations(root, getUiLanguage());
+  update();
+  const observer = new MutationObserver(update);
+  observer.observe(root, { subtree: true, childList: true, characterData: true });
+  return () => observer.disconnect();
+}
