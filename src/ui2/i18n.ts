@@ -315,7 +315,6 @@ const RU: Record<string, string> = {
   "Sand Dwellers": "Обитатели песков",
   "Jihad": "Джихад",
   "Dune: War for Arrakis": "Дюна: Война за Арракис",
-  "Mahdi solo companion": "Помощник Махди для одиночной игры",
   "You play the Atreides on your physical board. This app runs the Harkonnen and always shows the one next thing to do.": "Вы играете за Атрейдесов на своём игровом поле. Приложение управляет Харконненами и всегда показывает следующее действие.",
   "Round 3 demo loaded": "Демо третьего раунда загружено",
   "Load the demo": "Загрузить демо",
