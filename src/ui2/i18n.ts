@@ -422,6 +422,9 @@ const RU: Record<string, string> = {
   "— tap the area → “Sandworm appears”.": "— нажмите на область → «Появляется песчаный червь».",
   "— counts only in deep desert.": "— учитывается только в глубокой пустыне.",
   "At most 4 signs become worms; discard the rest.": "Не более 4 следов превращаются в червей; остальные сбросьте.",
+  "1 facedown Atreides Deployment token and 1 Naib": "1 жетон размещения Атрейдесов рубашкой вверх и 1 наиб",
+  "Sietch rank tokens stay facedown — the app shows a rank as “?” until it's revealed.": "Жетоны ранга сиетча остаются рубашкой вверх — приложение показывает ранг как «?» до его раскрытия.",
+  "Settings · v1.23.0": "Настройки · v1.23.0",
 };
 
 export function translateUiText(text: string, language: UiLanguage): string {
