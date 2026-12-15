@@ -334,6 +334,13 @@ export function translateUiText(text: string, language: UiLanguage): string {
 
 export function getUiLanguage(): UiLanguage {
   try {
+    // Recovery override: opening the app with ?lang=en restores the English UI
+    // even if a previously saved Russian selection prevents the app from starting.
+    const forced = new URLSearchParams(window.location.search).get('lang');
+    if (forced === 'en' || forced === 'ru') {
+      localStorage.setItem(UI_LANGUAGE_KEY, forced);
+      return forced;
+    }
     return localStorage.getItem(UI_LANGUAGE_KEY) === 'ru' ? 'ru' : 'en';
   } catch {
     return 'en';
