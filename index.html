@@ -8,6 +8,20 @@
     <link rel="icon" href="./favicon-32.png" type="image/png" sizes="32x32" />
     <link rel="apple-touch-icon" href="./apple-touch-icon.png" sizes="180x180" />
     <meta name="theme-color" content="#8b1f30" />
+    <script>
+      // Remove stale PWA workers and caches left by previous deployments.
+      // This app is temporarily served without offline caching while mobile startup is diagnosed.
+      (() => {
+        if ('serviceWorker' in navigator) {
+          navigator.serviceWorker.getRegistrations()
+            .then((registrations) => Promise.all(registrations.map((registration) => registration.unregister())))
+            .catch(() => {});
+        }
+        if ('caches' in window) {
+          caches.keys().then((keys) => Promise.all(keys.map((key) => caches.delete(key)))).catch(() => {});
+        }
+      })();
+    </script>
     <title>Dune: War for Arrakis — Solo Companion</title>
     <script>
       (() => {
