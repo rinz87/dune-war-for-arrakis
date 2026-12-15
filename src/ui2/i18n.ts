@@ -2,6 +2,8 @@ export type UiLanguage = 'en' | 'ru';
 
 export const UI_LANGUAGE_KEY = 'dwfa.language';
 
+let activeLanguage: UiLanguage | null = null;
+
 const RU: Record<string, string> = {
   'Harkonnen': 'Харконнены',
   'Atreides': 'Атрейдесы',
@@ -333,34 +335,33 @@ export function translateUiText(text: string, language: UiLanguage): string {
 }
 
 export function getUiLanguage(): UiLanguage {
+  if (activeLanguage) return activeLanguage;
   try {
-    // The saved user choice must win over an old recovery query such as ?lang=en.
     const saved = localStorage.getItem(UI_LANGUAGE_KEY);
-    if (saved === 'en' || saved === 'ru') return saved;
-
+    if (saved === 'en' || saved === 'ru') {
+      activeLanguage = saved;
+      return saved;
+    }
     const forced = new URLSearchParams(window.location.search).get('lang');
     if (forced === 'en' || forced === 'ru') {
-      localStorage.setItem(UI_LANGUAGE_KEY, forced);
+      activeLanguage = forced;
+      try { localStorage.setItem(UI_LANGUAGE_KEY, forced); } catch { /* Storage unavailable. */ }
       return forced;
     }
-    return 'en';
   } catch {
-    return 'en';
+    // Continue with the in-memory default.
   }
+  activeLanguage = 'en';
+  return activeLanguage;
 }
 
 export function setUiLanguage(language: UiLanguage): void {
-  try {
-    localStorage.setItem(UI_LANGUAGE_KEY, language);
-  } catch {
-    // Storage may be unavailable in private browsing.
-  }
+  // Switch immediately without a page reload; this also works when storage is blocked.
+  activeLanguage = language;
+  try { localStorage.setItem(UI_LANGUAGE_KEY, language); } catch { /* Storage unavailable. */ }
   document.documentElement.lang = language;
-
-  // Remove stale query overrides so they cannot fight the saved preference.
-  const url = new URL(window.location.href);
-  url.searchParams.delete('lang');
-  window.location.assign(url.toString());
+  const root = document.getElementById('root');
+  if (root) applyUiTranslations(root, language);
 }
 
 const originalNodes = new WeakMap<Node, string>();
