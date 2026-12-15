@@ -390,7 +390,21 @@ export function applyUiTranslations(root: ParentNode, language: UiLanguage): voi
 }
 
 export function observeUiTranslations(root: HTMLElement): () => void {
-  const update = () => applyUiTranslations(root, getUiLanguage());
+  const update = () => {
+    try {
+      applyUiTranslations(root, getUiLanguage());
+    } catch (error) {
+      console.error('Russian translation failed:', error);
+      let panel = root.querySelector<HTMLElement>('[data-i18n-error]');
+      if (!panel) {
+        panel = document.createElement('section');
+        panel.dataset.i18nError = 'true';
+        panel.style.cssText = 'margin:16px;padding:18px;border:2px solid #8b1f30;border-radius:12px;background:#fff;color:#2b2117;font:14px system-ui;white-space:pre-wrap';
+        root.prepend(panel);
+      }
+      panel.textContent = 'Ошибка русской локализации: ' + String(error instanceof Error ? error.stack || error.message : error);
+    }
+  };
   update();
   const observer = new MutationObserver(update);
   observer.observe(root, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['aria-label', 'title', 'placeholder'] });
