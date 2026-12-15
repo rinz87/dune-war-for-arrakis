@@ -390,8 +390,8 @@ export function applyUiTranslations(root: ParentNode, language: UiLanguage): voi
       if (language === 'ru') {
         const translated = translateUiText(source, language);
         if (translated !== source) {
-          el.setAttribute(marker, source);
-          el.setAttribute(attr, translated);
+          if (el.getAttribute(marker) !== source) el.setAttribute(marker, source);
+          if (current !== translated) el.setAttribute(attr, translated);
         }
       } else if (el.hasAttribute(marker)) {
         el.setAttribute(attr, source);
