@@ -9,20 +9,21 @@
 import { AREAS, ADJACENCY, AIR_ZONES } from './board';
 import type { Area } from './board';
 import { AREA_POSITIONS, BOARD_ASPECT } from './boardPositions';
+import { getUiLanguage, translateUiText } from '../ui2/i18n';
 
 function terrainWord(a: Area): string {
-  if (a.deep) return 'Deep desert';
+  if (a.deep) return getUiLanguage() === 'ru' ? 'Глубокая пустыня' : 'Deep desert';
   switch (a.terrain) {
     case 'desert':
-      return 'Desert';
+      return getUiLanguage() === 'ru' ? 'Пустыня' : 'Desert';
     case 'minor_erg':
-      return 'Minor erg';
+      return getUiLanguage() === 'ru' ? 'Малый эрг' : 'Minor erg';
     case 'plateau':
-      return 'Plateau';
+      return getUiLanguage() === 'ru' ? 'Плато' : 'Plateau';
     case 'mountain':
-      return 'Mountain';
+      return getUiLanguage() === 'ru' ? 'Горы' : 'Mountain';
     default:
-      return 'Area';
+      return getUiLanguage() === 'ru' ? 'Область' : 'Area';
   }
 }
 
@@ -56,8 +57,8 @@ function baseLabel(id: string): string {
   const terrain = terrainWord(a);
   const { dist, names } = nearestNamed(id);
   if (!names.length) return `${terrain} (${a.sector})`;
-  const where = dist === 1 ? 'by' : 'near';
-  return `${terrain} ${where} ${names.slice(0, 2).join(' & ')}`;
+  const where = getUiLanguage() === 'ru' ? (dist === 1 ? 'рядом с' : 'неподалёку от') : (dist === 1 ? 'by' : 'near');
+  return `${terrain} ${where} ${names.slice(0, 2).map((name) => translateUiText(name, getUiLanguage())).join(getUiLanguage() === 'ru' ? ' и ' : ' & ')}`;
 }
 
 // Precompute labels once: build descriptive labels, then add the id to any that collide.
@@ -94,8 +95,8 @@ function positionWords(ids: string[]): Record<string, string> | null {
   const horizontal = Math.max(...xs) - Math.min(...xs) >= Math.max(...ys) - Math.min(...ys);
   const sorted = ids.slice().sort((a, b) => (horizontal ? pt(a).x - pt(b).x : pt(a).y - pt(b).y));
   const names = horizontal
-    ? ids.length === 2 ? ['left', 'right'] : ['left', 'middle', 'right']
-    : ids.length === 2 ? ['upper', 'lower'] : ['upper', 'middle', 'lower'];
+    ? ids.length === 2 ? (getUiLanguage() === 'ru' ? ['слева', 'справа'] : ['left', 'right']) : (getUiLanguage() === 'ru' ? ['слева', 'по центру', 'справа'] : ['left', 'middle', 'right'])
+    : ids.length === 2 ? (getUiLanguage() === 'ru' ? ['сверху', 'снизу'] : ['upper', 'lower']) : (getUiLanguage() === 'ru' ? ['сверху', 'по центру', 'снизу'] : ['upper', 'middle', 'lower']);
   return Object.fromEntries(sorted.map((id, i) => [id, names[i]]));
 }
 
@@ -103,7 +104,7 @@ function positionWords(ids: string[]): Record<string, string> | null {
 export function areaLabel(id: string): string {
   const a = AREAS[id];
   if (!a) return id;
-  return a.name ?? LABELS[id] ?? id;
+  return a.name ? translateUiText(a.name, getUiLanguage()) : LABELS[id] ?? id;
 }
 
 /**
@@ -114,13 +115,13 @@ export function airZoneLabel(id: string): string {
   const az = AIR_ZONES.find((z) => z.id === id);
   if (!az) return id;
   const named = [...new Set(az.areas.filter((a) => AREAS[a]?.name).map((a) => AREAS[a].name as string))];
-  if (named.length) return `Air zone over ${named.slice(0, 3).join(' & ')}`;
+  if (named.length) return getUiLanguage() === 'ru' ? `Воздушная зона над ${named.slice(0, 3).map((n) => translateUiText(n, 'ru')).join(' и ')}` : `Air zone over ${named.slice(0, 3).join(' & ')}`;
   // No named member — anchor to the nearby named landmarks instead.
   const landmarks: string[] = [];
   for (const a of az.areas) {
     for (const n of nearestNamed(a).names) if (!landmarks.includes(n)) landmarks.push(n);
   }
-  return landmarks.length ? `Air zone near ${landmarks.slice(0, 2).join(' & ')}` : id;
+  return landmarks.length ? (getUiLanguage() === 'ru' ? `Воздушная зона рядом с ${landmarks.slice(0, 2).map((n) => translateUiText(n, 'ru')).join(' и ')}` : `Air zone near ${landmarks.slice(0, 2).join(' & ')}`) : id;
 }
 
 /**
