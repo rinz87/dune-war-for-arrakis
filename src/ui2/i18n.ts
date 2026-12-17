@@ -424,6 +424,22 @@ const RU: Record<string, string> = {
   "1 facedown Atreides Deployment token and 1 Naib": "1 жетон размещения Атрейдесов рубашкой вверх и 1 наиб",
   "Sietch rank tokens stay facedown — the app shows a rank as “?” until it's revealed.": "Жетоны ранга сиетча остаются рубашкой вверх — приложение показывает ранг как «?» до его раскрытия.",
   "Settings · v1.23.0": "Настройки · v1.23.0",
+  "Your turn · Atreides": "Ваш ход · Атрейдесы",
+  "Take 1 action —": "Выполните 1 действие —",
+  "The Harkonnen roll after you.": "После вас Харконнены бросают кубик.",
+  "Your dice are spent — take Desert Power or pass to the Harkonnen.": "Ваши кубики закончились — используйте Власть пустыни или передайте ход Харконненам.",
+  "Actions done →": "Действия завершены →",
+  "Take your action": "Выполнить действие",
+  "Done on the table →": "Действие выполнено на столе →",
+  "Pass →": "Пропустить →",
+  "Bene Gesserit token": "Жетон Бене Гессерит",
+  " — you hold ": " — у вас ",
+  ". Before your first action you may": ". Перед первым действием вы можете",
+  " place 1 on your dashboard, on the result with the fewest of your dice: an extra die": " разместить 1 жетон на своём планшете на результате, которого у вас меньше всего: это даст дополнительный кубик",
+  " this round. ": " в этом раунде. ",
+  "Place Bene Gesserit token": "Разместить жетон Бене Гессерит",
+  "What did you do on the table? Desert Power takes your turn but spends no die.": "Какое действие вы выполнили на столе? «Власть пустыни» занимает ход, но не расходует кубик.",
+  "Cancel": "Отмена",
 };
 
 export function translateUiText(text: string, language: UiLanguage): string {
