@@ -446,10 +446,8 @@ const RU: Record<string, string> = {
   "Strategy · 1 legion": "Стратегия · 1 легион",
   "Leadership · legion with a Leader": "Лидерство · легион с лидером",
   "Deployment · token + Naib on a sietch": "Размещение · жетон и наиб в сиетче",
-  "Mentat": "Ментат",
   "Draw 2 Planning cards (same deck or 1 from each — choose before drawing)": "Возьмите 2 карты планирования (из одной колоды или по одной из каждой — выберите до добора)",
   "Matching die (or House) · a leader card": "Подходящий кубик (или «Дом») · карта лидера",
-  "No leader special available": "Особое действие лидера недоступно",
   "Any die · Planning card": "Любой кубик · карта планирования",
   "No die · 1 available": "Без кубика · доступно 1",
   "No action dice left": "Кубики действий закончились",
@@ -457,19 +455,7 @@ const RU: Record<string, string> = {
   "No legion with a Leader can move": "Нет легиона с лидером, который может переместиться",
   "Nothing in reach": "Нет доступных целей",
   "No legion with a Leader in reach": "Нет доступного легиона с лидером",
-  "No sietch has room": "Нет свободного места в сиетче",
   "Other — just spend a die": "Другое — просто потратить кубик",
-  "Cancel": "Отмена",
-  "Done": "Готово",
-  "Move with leaders": "Перемещение с лидерами",
-  "Surprise attack": "Внезапная атака",
-  "Deploy": "Развернуть войска",
-  "Draw 2 cards": "Взять 2 карты",
-  "Leader special": "Особое действие лидера",
-  "Play a card": "Сыграть карту",
-  "Desert Power": "Власть пустыни",
-  "Move": "Переместить",
-  "Attack": "Атака",
   "Strategy: move 2 legions": "Стратегия: переместить 2 легиона",
   "Leadership: move 2 legions with a Leader": "Лидерство: переместить 2 легиона с лидером",
   "Strategy: 1 legion": "Стратегия: 1 легион",
@@ -477,15 +463,11 @@ const RU: Record<string, string> = {
   "Play a Planning card": "Сыграть карту планирования",
   "Free — no die for this one.": "Бесплатно — кубик не расходуется.",
   "Spends 1 die of any result.": "Расходуется 1 кубик с любым результатом.",
-  "House Atreides": "Дом Атрейдесов",
-  "Fremen Ally": "Союзник фременов",
   "Atreides card": "Карта Атрейдесов",
   "Round 3 at a glance": "Раунд 3 вкратце",
   "This round at a glance": "Текущий раунд",
   "Target": "Цель",
   "Harvesting": "Сбор пряности",
-  "Your dice": "Ваши кубики",
-  "Bene Gesserit": "Бене Гессерит",
   "0 held · 1 on your dashboard": "0 в запасе · 1 на вашем планшете",
   "1 on your dashboard": "1 на вашем планшете",
   "5 of 5 left (Bene Gesserit included)": "Осталось 5 из 5 (включая Бене Гессерит)",
@@ -494,38 +476,19 @@ const RU: Record<string, string> = {
   "6 of 6 left": "Осталось 6 из 6",
   "2 cards": "2 карты",
   "the sector of": "сектор",
-  "Round": "Раунд",
-  "Start-of-round cards:": "Карты в начале раунда:",
-  "Imperium markers": "Маркеры Империума",
   "Harkonnen reserve": "Резерв Харконненов",
-  "Dice used": "Использовано кубиков",
   "Dice used −1": "Использовано кубиков −1",
   "Dice used +1": "Использовано кубиков +1",
-  "Atreides dice": "Кубики Атрейдесов",
   "Atreides dice used −1": "Использовано кубиков Атрейдесов −1",
   "Atreides dice used +1": "Использовано кубиков Атрейдесов +1",
-  "Settings, saves and new game": "Настройки, сохранения и новая партия",
-  "Open the full Harkonnen sheet": "Открыть полный планшет Харконненов",
-  "Open the full Atreides sheet": "Открыть полный планшет Атрейдесов",
-  "Open the full log": "Открыть полный журнал",
-  "Nothing yet": "Пока пусто",
-  "in the pool": "в резерве",
-  "on the board": "на поле",
-  "regeneration tank": "резерв регенерации",
-  "removed from the game": "удалён из игры",
-  "not in play yet": "ещё не в игре",
   "spent this round": "потрачен в этом раунде",
   "on the board · ready": "на поле · готов",
   "in the pool · ready": "в резерве · готов",
-  "available": "доступно",
-  "not available": "недоступно",
   "available ·": "доступно ·",
-  "Close": "Закрыть",
   "Show the task panel": "Показать панель задач",
   "Hide the task panel": "Скрыть панель задач",
   "Fold to the turn strip": "Свернуть до панели хода",
   "Current step": "Текущий шаг",
-  "Full screen is not available here": "Полноэкранный режим здесь недоступен",
   "The special can": "Особое действие может",
   "Then, play 1 Planning card": "Затем сыграйте 1 карту планирования",
   "Atreides action": "Действие Атрейдесов",
@@ -534,7 +497,6 @@ const RU: Record<string, string> = {
   "Resolved on the table (no die) — Harkonnen turn": "Выполнено на столе (без кубика) — ход Харконненов",
   "Bene Gesserit token placed": "Жетон Бене Гессерит размещён",
   "An extra action die this round": "Дополнительный кубик действия в этом раунде",
-  "Settings · v1.23.0": "Настройки · v1.23.0",
 };
 
 export function translateUiText(text: string, language: UiLanguage): string {
@@ -549,9 +511,15 @@ export function translateUiText(text: string, language: UiLanguage): string {
   const exact = RU[text] ?? RU[core];
   if (exact != null) return leading + exact + trailing;
 
-  // The setup step label contains a changing step number.
-  const step = core.match(/^New game · step (\d+) of (\d+)$/i);
-  if (step) return leading + `Новая партия · шаг ${step[1]} из ${step[2]}` + trailing;
+  // Dynamic turn prompts include dice counts and optional clauses.
+  let match = core.match(/^Take 1 action — (\d+) of (\d+) dice left(?: \(Bene Gesserit included\))?\. The Harkonnen roll after you\.$/i);
+  if (match) return leading + `Выполните 1 действие — осталось ${match[1]} из ${match[2]} кубиков. После вас бросают кубик Харконнены.` + trailing;
+  match = core.match(/^Pick what your die does — (\d+) of (\d+) left\. A House result counts as any of these\. The Harkonnen roll once you're done\.$/i);
+  if (match) return leading + `Выберите действие для кубика — осталось ${match[1]} из ${match[2]}. Результат «Дом» подходит для любого действия. После вашего хода бросают кубик Харконнены.` + trailing;
+  match = core.match(/^(\d+) dice left$/i);
+  if (match) return leading + `осталось кубиков: ${match[1]}` + trailing;
+  match = core.match(/^New game · step (\d+) of (\d+)$/i);
+  if (match) return leading + `Новая партия · шаг ${match[1]} из ${match[2]}` + trailing;
 
   return text;
 }
