@@ -439,7 +439,6 @@ const RU: Record<string, string> = {
   " this round. ": " в этом раунде. ",
   "Place Bene Gesserit token": "Разместить жетон Бене Гессерит",
   "What did you do on the table? Desert Power takes your turn but spends no die.": "Какое действие вы выполнили на столе? «Власть пустыни» занимает ход, но не расходует кубик.",
-  "Cancel": "Отмена",
 };
 
 export function translateUiText(text: string, language: UiLanguage): string {
